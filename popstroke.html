@@ -118,47 +118,47 @@
 
     <script>
         // Configuration: Popstroke Workflow Steps
-        // Updated with user-provided filenames
+        // Reordered based on: 6, 3, 1, 2, 4, 5
         const steps = [
             { 
                 id: 1, 
-                baseName: 'IMG_9654', 
+                baseName: 'IMG_0251', 
                 title: 'Step 1', 
                 desc: 'Initial screen/interaction.' 
             },
             { 
                 id: 2, 
-                baseName: 'IMG_9651', 
-                title: 'Step 2', 
-                desc: 'User action or profile view.' 
-            },
-            { 
-                id: 3, 
                 baseName: 'IMG_9650', 
-                title: 'Step 3', 
+                title: 'Step 2', 
                 desc: 'Navigation or selection.' 
             },
             { 
+                id: 3, 
+                baseName: 'IMG_9654', 
+                title: 'Step 3', 
+                desc: 'Detail view or interaction.' 
+            },
+            { 
                 id: 4, 
-                baseName: 'IMG_0260', 
+                baseName: 'IMG_9651', 
                 title: 'Step 4', 
-                desc: 'Gameplay or specific feature interaction.' 
+                desc: 'User action or profile view.' 
             },
             { 
                 id: 5, 
-                baseName: 'IMG_0259', 
+                baseName: 'IMG_0260', 
                 title: 'Step 5', 
-                desc: 'Detailed view or data entry.' 
+                desc: 'Gameplay or specific feature interaction.' 
             },
             { 
                 id: 6, 
-                baseName: 'IMG_0251', 
+                baseName: 'IMG_0259', 
                 title: 'Step 6', 
-                desc: 'Final state or confirmation.' 
+                desc: 'Detailed view or data entry.' 
             }
         ];
 
-        let currentExt = '.jpeg'; // Updated default to match user request
+        let currentExt = '.jpeg'; // Default for iOS photos often jpg/heic converted
 
         const container = document.getElementById('flow-container');
 
