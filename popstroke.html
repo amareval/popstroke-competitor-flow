@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popstroke Competitive Workflow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #000000;
+            --brand-secondary: #FFFFFF;
+            --brand-accent: #FFD700; /* Gold/Yellow accent often seen in golf/entertainment */
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            padding-bottom: 100px;
+        }
+
+        h1, h2, .step-number {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Flow Connector */
+        .flow-connector {
+            position: absolute;
+            left: 50%;
+            bottom: -40px;
+            height: 40px;
+            width: 2px;
+            background: #d1d5db;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        
+        .flow-connector::after {
+            content: '▼';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .step-card {
+            transition: transform 0.2s;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--brand-accent);
+        }
+
+        /* Image Handling */
+        img {
+            min-height: 200px;
+            background-color: #e5e7eb;
+            position: relative;
+        }
+        
+        .img-error-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #f9fafb;
+            color: #6b7280;
+            font-size: 12px;
+            text-align: center;
+            padding: 20px;
+            border: 1px dashed #d1d5db;
+            z-index: 30;
+        }
+        .img-error-overlay strong {
+            color: #ef4444;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-gray-200 z-50 py-4 px-6 flex flex-col md:flex-row justify-between items-center shadow-sm gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold text-lg border-2 border-yellow-400">
+                PS
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-wide text-black">POPSTROKE</h1>
+                <p class="text-[10px] text-gray-500 tracking-widest font-bold">COMPETITIVE WORKFLOW ANALYSIS</p>
+            </div>
+        </div>
+        
+        <!-- FIXER TOOLBAR -->
+        <div class="flex flex-wrap gap-2 items-center bg-gray-100 p-2 rounded-lg border border-gray-200">
+            <span class="text-[10px] text-gray-500 font-bold uppercase mr-1">Fix Images:</span>
+            <button onclick="updateSettings('ext', '.jpeg')" class="px-2 py-1 text-xs bg-black text-white font-bold rounded transition" id="btn-jpeg">.jpeg</button>
+            <button onclick="updateSettings('ext', '.jpg')" class="px-2 py-1 text-xs bg-white hover:bg-gray-200 text-black border border-gray-300 rounded transition" id="btn-jpg">.jpg</button>
+            <button onclick="updateSettings('ext', '.JPG')" class="px-2 py-1 text-xs bg-white hover:bg-gray-200 text-black border border-gray-300 rounded transition" id="btn-JPG">.JPG</button>
+            <button onclick="updateSettings('ext', '.png')" class="px-2 py-1 text-xs bg-white hover:bg-gray-200 text-black border border-gray-300 rounded transition" id="btn-png">.png</button>
+        </div>
+    </header>
+
+    <!-- Flow Container -->
+    <main class="max-w-4xl mx-auto pt-40 px-4 flex flex-col items-center gap-12" id="flow-container">
+        <!-- Generated via JS below -->
+    </main>
+
+    <script>
+        // Configuration: Popstroke Workflow Steps
+        const steps = [
+            { 
+                id: 1, 
+                baseName: 'IMG_0216', 
+                title: 'Start / Splash Screen', 
+                desc: 'Initial launch screen. Branding moment + loading state. Sets the visual tone (dark/premium golf aesthetic).' 
+            },
+            { 
+                id: 2, 
+                baseName: 'IMG_0217', 
+                title: 'Profile Creation', 
+                desc: 'User is prompted to create a profile or sign in. Collecting email/phone early for identity.' 
+            },
+            { 
+                id: 3, 
+                baseName: 'IMG_0218', 
+                title: 'Location/Course Selection', 
+                desc: 'User selects their venue. Critical context setting for the session.' 
+            },
+            { 
+                id: 4, 
+                baseName: 'IMG_0219', 
+                title: 'Game Setup', 
+                desc: 'Adding players to the round. Likely supports multiple guests on one device.' 
+            },
+            { 
+                id: 5, 
+                baseName: 'IMG_0220', 
+                title: 'Scorecard View', 
+                desc: 'Active gameplay screen. Digital scorecard replacing paper. Simple input method.' 
+            },
+            { 
+                id: 6, 
+                baseName: 'IMG_0221', 
+                title: 'Live Leaderboard', 
+                desc: 'Real-time ranking against other players in the venue or group. High engagement driver.' 
+            },
+            { 
+                id: 7, 
+                baseName: 'IMG_0222', 
+                title: 'Post-Game / Results', 
+                desc: 'Summary of the round. Scores finalized. Opportunity for re-engagement or sharing.' 
+            },
+            { 
+                id: 8, 
+                baseName: 'IMG_0223', 
+                title: 'Menu / Food Ordering', 
+                desc: 'Integrated F&B ordering. Connecting the physical dining experience to the digital app.' 
+            }
+        ];
+
+        let currentExt = '.jpeg'; // Default for iOS photos often jpg/heic converted
+
+        const container = document.getElementById('flow-container');
+
+        // Render function
+        function renderSteps() {
+            container.innerHTML = '';
+            steps.forEach((step, index) => {
+                const isLast = index === steps.length - 1;
+                const fileName = `${step.baseName}${currentExt}`;
+                
+                const cardHTML = `
+                    <div class="relative w-full max-w-4xl">
+                        ${!isLast ? '<div class="flow-connector"></div>' : ''}
+                        <div class="flex flex-col md:flex-row gap-8 bg-white border border-gray-200 rounded-xl p-8 shadow-lg step-card relative z-10 items-start">
+                            <div class="absolute -left-3 -top-3 w-10 h-10 bg-black text-white rounded-lg flex items-center justify-center border-2 border-white shadow-lg z-20">
+                                <span class="step-number font-bold text-lg">${step.id}</span>
+                            </div>
+                            
+                            <!-- Image Container: Constrained Height & Flex Centering -->
+                            <div class="w-full md:w-5/12 shrink-0 bg-gray-100 rounded-lg overflow-hidden border border-gray-200 relative group flex items-center justify-center p-2" style="min-height: 400px;">
+                                <img src="${fileName}" onerror="handleImageError(this, '${step.baseName}')" alt="Step ${step.id}" 
+                                     class="max-h-[500px] w-auto h-auto object-contain shadow-md rounded" style="width: auto; height: auto; max-width: 100%;">
+                            </div>
+
+                            <div class="flex flex-col justify-center w-full md:w-7/12 pt-4">
+                                <h2 class="text-3xl text-black mb-2 font-bold tracking-wide">${step.title}</h2>
+                                <div class="h-1 w-16 bg-yellow-400 mb-6"></div>
+                                
+                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-gray-700 text-sm leading-relaxed">
+                                    <p class="font-semibold mb-2 text-gray-900">Analysis:</p>
+                                    ${step.desc}
+                                </div>
+
+                                <div class="mt-6 flex gap-3">
+                                    <span class="px-3 py-1.5 bg-blue-50 text-blue-700 rounded text-[11px] uppercase font-bold tracking-wider border border-blue-100">User Action</span>
+                                    <span class="px-3 py-1.5 bg-green-50 text-green-700 rounded text-[11px] uppercase font-bold tracking-wider border border-green-100">System State</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
+            lucide.createIcons();
+        }
+
+        function handleImageError(img, baseName) {
+            const parent = img.parentElement;
+            if (!parent.querySelector('.img-error-overlay')) {
+                const overlay = document.createElement('div');
+                overlay.className = 'img-error-overlay';
+                overlay.innerHTML = `<strong>Image Not Found</strong>Looking for: <span class="font-mono bg-gray-200 px-1 text-black rounded">${baseName}${currentExt}</span><br><br>Use the toolbar above to try a different extension (.jpg vs .png).`;
+                parent.appendChild(overlay);
+                img.style.display = 'none';
+            }
+        }
+
+        function updateSettings(type, value) {
+            if (type === 'ext') {
+                currentExt = value;
+                // Update button styles
+                document.querySelectorAll('button').forEach(btn => {
+                    btn.classList.remove('bg-black', 'text-white');
+                    btn.classList.add('bg-white', 'text-black', 'border', 'border-gray-300');
+                });
+                const activeBtn = document.getElementById(`btn-${value.replace('.', '')}`);
+                if(activeBtn) {
+                    activeBtn.classList.remove('bg-white', 'text-black', 'border', 'border-gray-300');
+                    activeBtn.classList.add('bg-black', 'text-white');
+                }
+            }
+            renderSteps();
+        }
+
+        // Initial render
+        renderSteps();
+    </script>
+</body>
+</html>
