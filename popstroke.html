@@ -11,7 +11,7 @@
         :root {
             --brand-primary: #000000;
             --brand-secondary: #FFFFFF;
-            --brand-accent: #FFD700; /* Gold/Yellow accent often seen in golf/entertainment */
+            --brand-accent: #FFD700; /* Gold/Yellow accent */
         }
         
         body {
@@ -118,58 +118,47 @@
 
     <script>
         // Configuration: Popstroke Workflow Steps
+        // Updated with user-provided filenames
         const steps = [
             { 
                 id: 1, 
-                baseName: 'IMG_0216', 
-                title: 'Start / Splash Screen', 
-                desc: 'Initial launch screen. Branding moment + loading state. Sets the visual tone (dark/premium golf aesthetic).' 
+                baseName: 'IMG_9654', 
+                title: 'Step 1', 
+                desc: 'Initial screen/interaction.' 
             },
             { 
                 id: 2, 
-                baseName: 'IMG_0217', 
-                title: 'Profile Creation', 
-                desc: 'User is prompted to create a profile or sign in. Collecting email/phone early for identity.' 
+                baseName: 'IMG_9651', 
+                title: 'Step 2', 
+                desc: 'User action or profile view.' 
             },
             { 
                 id: 3, 
-                baseName: 'IMG_0218', 
-                title: 'Location/Course Selection', 
-                desc: 'User selects their venue. Critical context setting for the session.' 
+                baseName: 'IMG_9650', 
+                title: 'Step 3', 
+                desc: 'Navigation or selection.' 
             },
             { 
                 id: 4, 
-                baseName: 'IMG_0219', 
-                title: 'Game Setup', 
-                desc: 'Adding players to the round. Likely supports multiple guests on one device.' 
+                baseName: 'IMG_0260', 
+                title: 'Step 4', 
+                desc: 'Gameplay or specific feature interaction.' 
             },
             { 
                 id: 5, 
-                baseName: 'IMG_0220', 
-                title: 'Scorecard View', 
-                desc: 'Active gameplay screen. Digital scorecard replacing paper. Simple input method.' 
+                baseName: 'IMG_0259', 
+                title: 'Step 5', 
+                desc: 'Detailed view or data entry.' 
             },
             { 
                 id: 6, 
-                baseName: 'IMG_0221', 
-                title: 'Live Leaderboard', 
-                desc: 'Real-time ranking against other players in the venue or group. High engagement driver.' 
-            },
-            { 
-                id: 7, 
-                baseName: 'IMG_0222', 
-                title: 'Post-Game / Results', 
-                desc: 'Summary of the round. Scores finalized. Opportunity for re-engagement or sharing.' 
-            },
-            { 
-                id: 8, 
-                baseName: 'IMG_0223', 
-                title: 'Menu / Food Ordering', 
-                desc: 'Integrated F&B ordering. Connecting the physical dining experience to the digital app.' 
+                baseName: 'IMG_0251', 
+                title: 'Step 6', 
+                desc: 'Final state or confirmation.' 
             }
         ];
 
-        let currentExt = '.jpeg'; // Default for iOS photos often jpg/heic converted
+        let currentExt = '.jpeg'; // Updated default to match user request
 
         const container = document.getElementById('flow-container');
 
@@ -188,7 +177,7 @@
                                 <span class="step-number font-bold text-lg">${step.id}</span>
                             </div>
                             
-                            <!-- Image Container: Constrained Height & Flex Centering -->
+                            <!-- Image Container -->
                             <div class="w-full md:w-5/12 shrink-0 bg-gray-100 rounded-lg overflow-hidden border border-gray-200 relative group flex items-center justify-center p-2" style="min-height: 400px;">
                                 <img src="${fileName}" onerror="handleImageError(this, '${step.baseName}')" alt="Step ${step.id}" 
                                      class="max-h-[500px] w-auto h-auto object-contain shadow-md rounded" style="width: auto; height: auto; max-width: 100%;">
@@ -198,10 +187,7 @@
                                 <h2 class="text-3xl text-black mb-2 font-bold tracking-wide">${step.title}</h2>
                                 <div class="h-1 w-16 bg-yellow-400 mb-6"></div>
                                 
-                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-gray-700 text-sm leading-relaxed">
-                                    <p class="font-semibold mb-2 text-gray-900">Analysis:</p>
-                                    ${step.desc}
-                                </div>
+                                <textarea class="w-full bg-gray-50 text-gray-700 text-sm p-4 rounded-lg border border-gray-200 focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 outline-none transition-colors resize-y min-h-[120px]" placeholder="Add your analysis notes here...">${step.desc}</textarea>
 
                                 <div class="mt-6 flex gap-3">
                                     <span class="px-3 py-1.5 bg-blue-50 text-blue-700 rounded text-[11px] uppercase font-bold tracking-wider border border-blue-100">User Action</span>
@@ -221,7 +207,7 @@
             if (!parent.querySelector('.img-error-overlay')) {
                 const overlay = document.createElement('div');
                 overlay.className = 'img-error-overlay';
-                overlay.innerHTML = `<strong>Image Not Found</strong>Looking for: <span class="font-mono bg-gray-200 px-1 text-black rounded">${baseName}${currentExt}</span><br><br>Use the toolbar above to try a different extension (.jpg vs .png).`;
+                overlay.innerHTML = `<strong>Image Not Found</strong>Looking for: <span class="font-mono bg-gray-200 px-1 text-black rounded">${baseName}${currentExt}</span><br><br>Use the toolbar above to try a different extension.`;
                 parent.appendChild(overlay);
                 img.style.display = 'none';
             }
